@@ -1,16 +1,54 @@
 ---
-
+import InteractiveCounter from '../components/InteractiveCounter.tsx';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Astro with React Island</title>
+    <style is:global>
+      body {
+        font-family: sans-serif;
+        display: grid;
+        place-content: center;
+        min-height: 100vh;
+        background-color: #fafafa;
+        margin: 0;
+        padding: 2rem;
+      }
+      nav {
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+      }
+      nav a {
+        margin-right: 1rem;
+        color: #4f46e5;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border: 1px solid #4f46e5;
+        border-radius: 4px;
+      }
+      nav a:hover {
+        background-color: #4f46e5;
+        color: white;
+      }
+      main {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="./">Home</a>
+      <a href="./about/">About</a>
+    </nav>
+    <main>
+      <h1>Astro アイランドへようこそ！</h1>
+      <p>この下のコンポーネントだけが React として動作します。</p>
+
+      <InteractiveCounter client:load />
+    </main>
+  </body>
 </html>
